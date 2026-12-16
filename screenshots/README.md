@@ -1,0 +1,31 @@
+# Скриншоты для сдачи (делает автор работы)
+
+Требование задания: **3–5 скриншотов из DBeaver** — структура таблиц, результат JOIN,
+агрегаты, пример LIKE. Ниже — что именно снять и что должно быть видно.
+
+Перед съёмкой откройте в DBeaver файл `learning.db` и `sql/queries.sql`
+(так на скриншоте видно и запрос, и результат).
+
+| № | Что снять | Как получить | Что должно быть видно |
+|---|---|---|---|
+| 1 | **Структура таблиц** | В Database Navigator раскрыть `learning.db` → `Tables` → двойной клик по `products`, затем по `orders` | Столбцы и типы: `products(id, name, description, category, price, sku)`, `orders(id, product_id, quantity, order_date)` |
+| 2 | **INSERT / UPDATE** | Выполнить блок 2.1 (`SELECT` до, `UPDATE`, `SELECT` после) | Строка «было/стало»: у «Электроники» `avg_price` уменьшился на 10% |
+| 3 | **DELETE** | Выполнить блок 3 | `before_delete = 1003`, `after_delete = 1000`, `test_rows_left = 0` |
+| 4 | **JOIN** | Выполнить блоки 7.1 и 7.2 | Таблица заказов с `product_name`, `sku`, `line_total` + сводка `orders_cnt / items_total / revenue` по категориям |
+| 5 | **Агрегаты и LIKE** | Выполнить блок 5, затем блок 6.1 | `GROUP BY category HAVING COUNT(*) > 5` с `avg_price`; список артикулов `ART-0001…ART-0009` |
+| 6 (бонус) | **SQL-инъекция** | В терминале: `python code/injection_demo.py` | Небезопасный вариант — «найдено строк: 1000», параметризованный — «0» |
+
+## Важно про повторный прогон
+
+`queries.sql` изменяет данные (INSERT/UPDATE/DELETE). Если нужно заново отснять блоки 1–3:
+
+1. выполнить `sql/schema.sql` (таблицы пересоздаются пустыми);
+2. выполнить `sql/queries.sql`;
+3. снимать скриншоты по блокам.
+
+Если база уже заполнена и пересоздавать её не хочется — снимайте блоки 4–7 (они только читают данные).
+
+## Куда складывать
+
+Файлы вида `01_schema.png`, `02_update.png`, `03_delete.png`, `04_join.png`, `05_aggregate_like.png`
+кладите в эту папку (`screenshots/`), затем `git add screenshots && git commit && git push`.
