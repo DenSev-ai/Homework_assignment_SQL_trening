@@ -61,6 +61,7 @@ python code/seed.py --products 200 --orders 50
 | Небезопасная конкатенация vs параметризация `?` | блок 8 (SQL) + `code/injection_demo.py` (код) |
 | Файл `queries.sql` с комментариями | `sql/queries.sql` |
 | Скриншоты DBeaver | `screenshots/` — инструкция в `screenshots/README.md` |
+| Доказательство «`UPDATE`/`DELETE` только с `WHERE`» | `screenshots/06_update_delete_where.png` (демо в транзакции с `ROLLBACK`, база не меняется) |
 | Код генерации данных | `code/seed.py` (+ конспект `INSERT_1000_products.md`) |
 
 ## Результат контрольного прогона

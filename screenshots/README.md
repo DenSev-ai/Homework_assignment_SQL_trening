@@ -36,6 +36,7 @@
 | `03_join_revenue.png` | Блок 7.2: агрегаты по `JOIN` — заказы, единицы товара и выручка по категориям |
 | `04_aggregates.png` | Блок 5: `GROUP BY category HAVING COUNT(*) > 5` с `AVG/MIN/MAX/SUM` |
 | `05_like.png` | Блок 6.1: `UPPER(sku) LIKE UPPER('art-000%')` → артикулы `ART-0001…` |
+| `06_update_delete_where.png` | Доказательство «DML только с `WHERE`»: `UPDATE … WHERE category = 'Книги'` и `DELETE … WHERE sku LIKE 'TEST-%'` в транзакции с `ROLLBACK`; результат — `total_rows 1000`, `test_rows_left 0`, `books_cnt 101` |
 
 Если нужно переснять вручную — те же блоки открываются в `sql/queries.sql`, курсор в запрос и **Ctrl+Enter**.
 
