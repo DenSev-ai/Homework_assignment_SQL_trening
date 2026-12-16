@@ -27,5 +27,15 @@
 
 ## Куда складывать
 
-Файлы вида `01_schema.png`, `02_update.png`, `03_delete.png`, `04_join.png`, `05_aggregate_like.png`
-кладите в эту папку (`screenshots/`), затем `git add screenshots && git commit && git push`.
+Готовые скриншоты (сняты в DBeaver на этой базе):
+
+| Файл | Что на нём |
+|---|---|
+| `01_schema.png` | ER-диаграмма: `products` и `orders` со всеми столбцами и связью `orders.product_id → products.id` |
+| `02_join_orders.png` | Блок 7.1: `JOIN` заказов с товарами (`order_id, product_name, sku, category, …`) |
+| `03_join_revenue.png` | Блок 7.2: агрегаты по `JOIN` — заказы, единицы товара и выручка по категориям |
+| `04_aggregates.png` | Блок 5: `GROUP BY category HAVING COUNT(*) > 5` с `AVG/MIN/MAX/SUM` |
+| `05_like.png` | Блок 6.1: `UPPER(sku) LIKE UPPER('art-000%')` → артикулы `ART-0001…` |
+
+Если нужно переснять вручную — те же блоки открываются в `sql/queries.sql`, курсор в запрос и **Ctrl+Enter**.
+
