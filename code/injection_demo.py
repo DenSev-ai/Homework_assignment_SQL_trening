@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
-"""injection_demo.py — мини-демо SQL-инъекции и защиты параметризацией.
+"""injection_demo.py — моё мини-демо SQL-инъекции и защиты параметризацией.
 
-Одна и та же логика «найти товар по артикулу» реализована дважды:
+Одну и ту же логику «найти товар по артикулу» я написал дважды:
   1) ОПАСНО — SQL склеивается строкой через f-string;
   2) БЕЗОПАСНО — параметризованный запрос с placeholder `?` (sqlite3).
 
-Запуск:
+Я запускаю так:
     python code/injection_demo.py
-    python code/injection_demo.py "ART-0001"          # свой «ввод пользователя»
+    python code/injection_demo.py "ART-0001"          # мой «ввод пользователя»
 """
 from __future__ import annotations
 
@@ -20,13 +20,13 @@ MALICIOUS = "' OR '1'='1"     # классическая инъекция: де�
 
 
 def unsafe_lookup(con: sqlite3.Connection, user_input: str) -> tuple[str, int]:
-    """❌ ОПАСНО: значение подставляется прямо в текст запроса."""
+    """❌ Так я не делаю: значение подставляется прямо в текст запроса."""
     sql = f"SELECT COUNT(*) FROM products WHERE sku = '{user_input}'"
     return sql, con.execute(sql).fetchone()[0]
 
 
 def safe_lookup(con: sqlite3.Connection, user_input: str) -> tuple[str, int]:
-    """✅ БЕЗОПАСНО: SQL и значение передаются раздельно — базе нечего «склеивать»."""
+    """✅ Так я и делаю: SQL и значение передаются раздельно — базе нечего «склеивать»."""
     sql = "SELECT COUNT(*) FROM products WHERE sku = ?"
     return sql, con.execute(sql, (user_input,)).fetchone()[0]
 
@@ -61,7 +61,7 @@ def main() -> int:
     print("   ✅ безопасно:  ", sql, "  (значение передаётся параметром)")
     print(f"      найдено строк: {cnt}   <-- инъекция не сработала")
     print("=" * 72)
-    print("Вывод: конкатенация SQL-строки = дыра; параметризация (?) закрывает её.")
+    print("Мой вывод: конкатенация SQL-строки = дыра, параметризация (?) её закрывает.")
 
     con.close()
     return 0

@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
-"""seed.py — генератор тестовых данных для learning.db (SQLite).
+"""seed.py — мой генератор тестовых данных для learning.db (SQLite).
 
-Что делает:
+Что он у меня делает:
   * создаёт таблицы products и orders, если их ещё нет (как в sql/schema.sql);
-  * заполняет products (по умолчанию 1000 строк) — все вставки ПАРАМЕТРИЗОВАННЫЕ
+  * заполняет products (по умолчанию 1000 строк) — все вставки у меня ПАРАМЕТРИЗОВАННЫЕ
     (placeholders ?), без склейки SQL-строк: так данные нельзя «подменить» инъекцией;
   * заполняет orders (по умолчанию 300 заказов), ссылаясь на реальные id товаров.
 
-Запуск:
+Как я его запускаю:
     python code/seed.py                     # 1000 товаров + 300 заказов
     python code/seed.py --products 200 --orders 50
     python code/seed.py --force             # дозаполнить, даже если данные уже есть
     python code/seed.py --reset             # пересоздать таблицы с нуля
 
-Этот файл — альтернатива SQL-скриптам (sql/insert_products.sql и блок 1.2 в
-sql/queries.sql): результат тот же, но данные генерирует Python.
-ВАЖНО: не запускайте seed.py поверх базы, заполненной через queries.sql, —
-иначе товаров станет больше (артикулы уникальны, дубли не возникнут, но объём
-данных удвоится).
+Я сделал этот файл как альтернативу SQL-скриптам (sql/insert_products.sql и блок 1.2
+в sql/queries.sql): результат тот же, но данные генерирует Python.
+ВАЖНО: поверх базы, которую я уже заполнил через queries.sql, этот скрипт не запускаю —
+иначе товаров станет больше (артикулы уникальны, дубли не возникнут, но объём данных
+удвоится).
 """
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def prepare(con: sqlite3.Connection, reset: bool) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Заполнение learning.db тестовыми данными")
+    parser = argparse.ArgumentParser(description="Моё заполнение learning.db тестовыми данными")
     parser.add_argument("--products", type=int, default=1000, help="сколько товаров создать")
     parser.add_argument("--orders", type=int, default=300, help="сколько заказов создать")
     parser.add_argument("--reset", action="store_true", help="пересоздать таблицы")
@@ -108,8 +108,8 @@ def main() -> int:
 
     products_cnt = con.execute("SELECT COUNT(*) FROM products").fetchone()[0]
     if products_cnt and not (args.force or args.reset):
-        print(f"В products уже {products_cnt} строк. Ничего не делаю "
-              f"(для дозаполнения используйте --force, для пересоздания --reset).")
+        print(f"У меня в products уже {products_cnt} строк, поэтому ничего не меняю "
+              f"(для дозаполнения есть --force, для пересоздания --reset).")
         con.close()
         return 0
 
